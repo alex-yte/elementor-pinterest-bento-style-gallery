@@ -96,9 +96,21 @@ class PLG_Pinterest_Like_Gallery extends Widget_Base {
                             '9/21' => '9:21',
                             '9/16' => '9:16',
                             '3/4'  => '3:4',
+                            'custom' => 'Custom',
                         ],
                         'condition' => [
                             'format' => 'pinterest',
+                        ],
+                    ],
+                    [
+                        'name' => 'custom_aspect_ratio',
+                        'label' => 'Кастомное соотношение сторон',
+                        'type' => \Elementor\Controls_Manager::TEXT,
+                        'default' => '1/1',
+                        'description' => 'Введите соотношение сторон в формате "ширина/высота", например: "3/2", "16/9", "1/1" и т.д.',
+                        'condition' => [
+                            'format' => 'pinterest',
+                            'image_aspect_ratio' => 'custom',
                         ],
                     ],
                     [
@@ -113,6 +125,13 @@ class PLG_Pinterest_Like_Gallery extends Widget_Base {
                         'condition' => [
                             'format' => 'bento',
                         ],
+                    ],
+                    [
+                        'name' => 'image_position',
+                        'label' => 'Позиция изображения',
+                        'type' => \Elementor\Controls_Manager::TEXT,
+                        'default' => 'center center',
+                        'description' => 'Например: "top center", "center center", "bottom right", "50% 50%" и т.д.',
                     ]
                 ],
                 'default' => [
@@ -203,8 +222,8 @@ class PLG_Pinterest_Like_Gallery extends Widget_Base {
 				'name' => 'content_typography',
 				// 'selector' => '{{WRAPPER}} .masonry-item > span',
                 'selectors' => [
-                    '{{WRAPPER}} .masonry-item > span' => 'color: {{VALUE}}',
-                    '{{WRAPPER}} .bento-item > span' => 'color: {{VALUE}}',
+                    '{{WRAPPER}} .masonry-item > span',
+                    '{{WRAPPER}} .bento-item > span',
                 ],
 			]
 		);
