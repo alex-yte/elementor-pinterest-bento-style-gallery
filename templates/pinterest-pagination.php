@@ -5,9 +5,6 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-// if ( is_array( $args ) ) {
-//     extract( $args );
-// }
 ?>
 
 <div class="<?php echo esc_attr( $widget_id ); ?>-wrapper">
@@ -19,12 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
         <?php foreach ( $all_items as $index => $item ) :
             $display = ( $index < $per_page ) ? 'inline-block' : 'none';
+            $aspect_ratio = isset( $item['image_aspect_ratio'] ) && $item['image_aspect_ratio'] !== 'custom' ? $item['image_aspect_ratio'] : $item['custom_aspect_ratio'];
         ?>
             <div class="masonry-item" data-item-index="<?php echo esc_attr( $index ); ?>" style="display: <?php echo esc_attr( $display ); ?>;">
                 <img
                     src="<?php echo esc_url( $item['list_image']['url'] ); ?>"
                     alt="<?php echo esc_attr( $item['list_title'] ); ?>"
-                    style="aspect-ratio: <?php echo esc_attr( $item['image_aspect_ratio'] ); ?>;object-fit: cover;"
+                    style="aspect-ratio: <?php echo esc_attr( $aspect_ratio ); ?>;object-fit: cover; object-position: <?php echo esc_attr( $item['image_position'] ); ?>;"
                 />
                 <span><?php echo esc_html( $item['list_title'] ); ?></span>
             </div>
