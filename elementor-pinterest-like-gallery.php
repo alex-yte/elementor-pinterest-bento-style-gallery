@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Elementor Pinterest Like Gallery
  * Description: Плагин для создания галереи в стиле Pinterest с поддержкой видео
- * Version: 0.1.0
+ * Version: 0.1.1
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit;
